@@ -1,0 +1,28 @@
+    # --- Nuevo: Gráfico de torta ---
+    labels = [
+        "Abandonó",
+        "Ap. Directa",
+        "Libre",
+        "Regular",
+        "Aprobó por Parcial",
+        "Aprobó por Recuperatorio"
+    ]
+    cantidades = [
+        cond_counts.get("Abandonó", 0),
+        cond_counts.get("Ap. Directa", 0),
+        cond_counts.get("Libre", 0),
+        cond_counts.get("Regular", 0),
+        len(aprobados_parcial),
+        len(aprobados_recup)
+    ]
+    plt.figure(figsize=(6,6))
+    plt.pie(
+        cantidades,
+        labels=labels,
+        autopct="%1.1f%%",
+        startangle=90
+    )
+    plt.title("Distribución de condiciones de los estudiantes")
+    plt.tight_layout()
+    plt.show()  # <-- Esto abre la ventana con el gráfico
+    # --- Fin gráfico ---
